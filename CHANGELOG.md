@@ -5,6 +5,13 @@
 - 0.1.1: beschrijving aangepast: werkt met elke light-entiteit met helderheid, van welk merk ook. Een lamp die alleen aan of uit kan, wordt niet meer gedimd; kort indrukken schakelt die lamp wel om. Het dimmen stopt ook als de lamp onbeschikbaar wordt.
 - 0.1.0: eerste versie. Kort indrukken schakelt om, lang indrukken dimt met instelbare looptijd en richting, en er is een veiligheidstijd voor een ontbrekend loslaat-event.
 
+## 0.1.6
+
+- Gewijzigd: de seriële verbinding gebruikt nu `serialx` in plaats van `pyserial-asyncio`. Home Assistant vraagt om deze overstap, en `pyserial-asyncio` werkt vanaf Home Assistant 2027.2 niet meer. Het waarschuwingsbericht over de bibliotheek in het log verdwijnt daarmee.
+- Gewijzigd: de poorttest bij het aanpassen van de poorten in de opties gebruikt ook `serialx`. De poorten worden net als voorheen niet exclusief geopend, zodat die test blijft werken terwijl de integratie draait.
+- Versie 0.1.6 in alle bestanden en op de apparaten. De README's (Nederlands en Engels) zijn bijgewerkt.
+- Ongewijzigd ten opzichte van 0.1.5: de bus-modules, virtuele knoppen, het busprotocol, de ethernetmodule en de entiteiten.
+
 ## 0.1.5
 
 - Opgelost: de ethernet knop stuurt nu dezelfde aanvraag als curl: een GET met alleen Host, User-Agent en Accept. Eerder verschilde de aanvraag daarvan, en de lamp reageerde niet zoals met curl.

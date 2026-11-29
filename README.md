@@ -4,7 +4,7 @@ Dutch version: see the bottom of this page.
 
 Home Assistant integration for the Peha PHC bus. Control relays, roller shutters and virtual buttons from Home Assistant, and see the inputs and the bus traffic.
 
-> **Test version 0.1.5.** This integration is new and looking for testers with a real Peha PHC installation. Please read the warning below first.
+> **Test version 0.1.6.** This integration is new and looking for testers with a real Peha PHC installation. Please read the warning below first.
 
 ## Warning
 
@@ -48,10 +48,6 @@ The wiring of the bus and the control unit is shown in the photo above.
 Already running version 0.1.0 or newer? Then only replace the folder and restart Home Assistant. Existing entities keep their id.
 
 Optional blueprint: copy `blueprints/automation/peha/knop_lamp_dimmen.yaml` to `config/blueprints/automation/peha/` in your Home Assistant configuration folder, then reload the automations or restart Home Assistant.
-
-youtube foto slideshow
-[![PEHA PHC CustomComponent HA](https://img.youtube.com/vi/jT5LwdjL1uw/0.jpg)](https://www.youtube.com/watch?v=jT5LwdjL1uw)
-
 
 ## Adding modules
 
@@ -238,20 +234,7 @@ python3 -m unittest discover -s tests -v
 
 Changes per version are in [CHANGELOG.md](CHANGELOG.md). The integration is based on the Node-RED flow for the PHC bus.
 
-
-# Support / Donatie
-
-
-If this has helped you, a small contribution or a coffee is greatly appreciated! 
-👉 [Support via PayPal](https://www.paypal.me/v12345vtm)
-
-
-
-
-
-
-
-
+---
 
 # Peha PHC voor Home Assistant (Nederlands)
 
@@ -259,7 +242,7 @@ English version: see the top of this page.
 
 Home Assistant-integratie voor de Peha PHC-bus. Je bedient relais, rolluiken en virtuele knoppen vanuit Home Assistant, en je ziet de ingangen en het verkeer op de bus.
 
-> **Testversie 0.1.5.** Deze integratie is nieuw en zoekt testers met een echte Peha PHC-installatie. Lees eerst de waarschuwing hieronder.
+> **Testversie 0.1.6.** Deze integratie is nieuw en zoekt testers met een echte Peha PHC-installatie. Lees eerst de waarschuwing hieronder.
 
 ## Waarschuwing
 
@@ -301,10 +284,6 @@ De bedrading van de bus en de stuureenheid staat op de foto hierboven.
 4. Vul de poorten in. De standaard is `/dev/ttyACM0` voor de USB-kabel en `/dev/ttyUSB0` voor de busdongle. Lukt de verbinding niet, dan krijg je een melding. Controleer dan het pad en of Node-RED de poort gebruikt.
 
 Draai je al versie 0.1.0 of nieuwer? Dan vervang je alleen de map en herstart je Home Assistant. Bestaande entiteiten houden hun id.
-
-
-[![PEHA PHC CustomComponent HA](https://img.youtube.com/vi/jT5LwdjL1uw/0.jpg)](https://www.youtube.com/watch?v=jT5LwdjL1uw)
-
 
 Blauwdruk (optioneel): kopieer `blueprints/automation/peha/knop_lamp_dimmen.yaml` naar `config/blueprints/automation/peha/` in je Home Assistant-configuratiemap, en herlaad daarna de automatiseringen of herstart Home Assistant.
 
@@ -492,8 +471,3 @@ python3 -m unittest discover -s tests -v
 ```
 
 Wijzigingen per versie staan in [CHANGELOG.md](CHANGELOG.md). De integratie is gebaseerd op de Node-RED-flow voor de PHC-bus.
-
-
-#Support
-Als dit je geholpen heeft, is een kleine bijdrage of een kopje koffie altijd welkom! 
-👉 [Steun via PayPal](https://www.paypal.me/v12345vtm)
