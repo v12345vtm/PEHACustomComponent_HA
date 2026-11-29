@@ -1,4 +1,4 @@
-# config_flow.py - Peha PHC versie 0.1.5
+# config_flow.py - Peha PHC versie 0.1.6
 """Configuratie- en optiesflow voor Peha PHC."""
 from __future__ import annotations
 
@@ -57,12 +57,17 @@ async def _async_port_ok(hass: HomeAssistant, port: str) -> bool:
     """Probeert de poort kort te openen en weer te sluiten."""
 
     def _try() -> bool:
-        import serial  # pylint: disable=import-outside-toplevel
+        import serialx  # pylint: disable=import-outside-toplevel
 
         try:
-            serial.Serial(port, baudrate=SERIAL_OPTIONS["baudrate"], timeout=0.2).close()
+            # Niet exclusief, zoals voorheen: de poort kan al door de integratie geopend zijn.
+            ser = serialx.serial_for_url(
+                port, baudrate=SERIAL_OPTIONS["baudrate"], read_timeout=0.2, exclusive=False
+            )
+            ser.open()
+            ser.close()
             return True
-        except (serial.SerialException, OSError):
+        except (serialx.SerialException, OSError):
             return False
 
     return await hass.async_add_executor_job(_try)

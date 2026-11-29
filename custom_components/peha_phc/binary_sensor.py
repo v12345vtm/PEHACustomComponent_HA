@@ -1,4 +1,4 @@
-# binary_sensor.py - Peha PHC versie 0.1.5
+# binary_sensor.py - Peha PHC versie 0.1.6
 """Ingangen (IMD): 16 binaire sensoren per ingangsmodule."""
 from __future__ import annotations
 

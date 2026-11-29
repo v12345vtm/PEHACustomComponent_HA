@@ -1,7 +1,7 @@
-# const.py - Peha PHC versie 0.1.5
+# const.py - Peha PHC versie 0.1.6
 """Constanten voor de Peha PHC-integratie."""
 
-SW_VERSION = "0.1.5"
+SW_VERSION = "0.1.6"
 DOMAIN = "peha_phc"
 
 # Sleutels in de config entry
@@ -20,7 +20,8 @@ CONF_ETHERNET = "ethernet"
 # Standaard poorten: USB-kabel naar de STM en de RS485-busdongle
 DEFAULT_STM_PORT = "/dev/ttyACM0"
 DEFAULT_BUS_PORT = "/dev/ttyUSB0"
-SERIAL_OPTIONS = {"baudrate": 19200, "bytesize": 8, "parity": "N", "stopbits": 2}
+# Seriële instellingen voor serialx. Pariteit (geen) en stopbits (2) zijn serialx-enums en staan in hub.py.
+SERIAL_OPTIONS = {"baudrate": 19200, "byte_size": 8}
 
 # Moduletypen
 MODULE_RELAIS = "relais"      # AMD: 8 uitgangen

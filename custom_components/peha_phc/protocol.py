@@ -1,4 +1,4 @@
-# protocol.py - Peha PHC versie 0.1.5
+# protocol.py - Peha PHC versie 0.1.6
 """PHC-protocol: CRC, STM-framing, busparser, decoders en logregels.
 
 Puur Python zonder Home Assistant, zodat het los te testen is.

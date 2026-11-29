@@ -1,4 +1,5 @@
-# hub.py - Peha PHC versie 0.1.5
+# hub.py - Peha PHC versie 0.1.6
+# v0.1.6: serialx vervangt pyserial-asyncio; poorten worden niet exclusief geopend, zoals voorheen
 # v0.1.5: ethernet-knop stuurt dezelfde aanvraag als curl; verbroken verbinding zonder antwoord telt als ACK
 """Verbindingen met de STM-stuureenheid (verzenden) en de RS485-busdongle (ontvangen)."""
 from __future__ import annotations
@@ -175,13 +176,20 @@ class PhcHub:
         self._set_link(which, False)
 
     async def _run_link(self, which: str) -> None:
-        # Hier geïmporteerd, zodat de losse tests zonder pyserial kunnen draaien.
-        from serial_asyncio import open_serial_connection  # pylint: disable=import-outside-toplevel
+        # Hier geïmporteerd, zodat de losse tests zonder serialx kunnen draaien.
+        from serialx import Parity, StopBits, open_serial_connection  # pylint: disable=import-outside-toplevel
 
         port = self.stm_port if which == "stm" else self.bus_port
         while True:
             try:
-                reader, writer = await open_serial_connection(url=port, **SERIAL_OPTIONS)
+                # Niet exclusief, zoals voorheen: zo kan de poorttest in de opties ook terwijl de integratie draait.
+                reader, writer = await open_serial_connection(
+                    url=port,
+                    parity=Parity.NONE,
+                    stopbits=StopBits.TWO,
+                    exclusive=False,
+                    **SERIAL_OPTIONS,
+                )
             except Exception as err:  # noqa: BLE001
                 _LOGGER.warning("Poort %s (%s) niet beschikbaar: %s", port, which, err)
                 await asyncio.sleep(RECONNECT_DELAY)
